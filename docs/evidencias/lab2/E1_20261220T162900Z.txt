@@ -1,0 +1,11 @@
+== EVIDENCIA E1 · alumno=E011 · repo=asuarez68/reservasalud · rama=docs/ia-y-evidencias · commit=5b7d69a · hora=2026-12-20T16:29:00Z
+== QUÉ DEMUESTRA: Versiones del equipo
+== ORDEN: bash -c python3 --version; git --version; docker --version; docker compose version; make --version | head -1
+
+Python 3.14.4
+git version 2.53.0
+bash: line 1: docker: command not found
+bash: line 1: docker: command not found
+GNU Make 4.4.1
+
+== CÓDIGO DE SALIDA: 0
