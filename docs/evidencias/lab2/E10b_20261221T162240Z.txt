@@ -1,0 +1,51 @@
+== EVIDENCIA E10b · alumno=E011 · repo=asuarez68/reservasalud · rama=test/unitarias · commit=0e7842e · hora=2026-12-21T16:22:40Z
+== QUÉ DEMUESTRA: Pruebas unitarias en verde con Docker parado
+== ORDEN: bash -c docker ps --format "{{.Names}}"; pytest -m "not caracterizacion" -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/asuarez68/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/asuarez68/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0, platformdirs-4.16.0
+collecting ... collected 80 items / 46 deselected / 34 selected
+
+tests/unit/test_api.py::test_reservar_devuelve_201_con_la_cita PASSED    [  2%]
+tests/unit/test_api.py::test_datos_no_validos_se_traducen_a_422 PASSED   [  5%]
+tests/unit/test_api.py::test_cita_no_encontrada_se_traduce_a_404 PASSED  [  8%]
+tests/unit/test_api.py::test_sin_disponibilidad_se_traduce_a_409 PASSED  [ 11%]
+tests/unit/test_api.py::test_cancelar_devuelve_204_y_historial_incluye_estado PASSED [ 14%]
+tests/unit/test_api.py::test_especialidades_y_salud PASSED               [ 17%]
+tests/unit/test_casos_de_uso.py::test_reserva_asigna_primer_profesional_libre_y_notifica PASSED [ 20%]
+tests/unit/test_casos_de_uso.py::test_segunda_reserva_a_la_misma_hora_va_al_siguiente PASSED [ 23%]
+tests/unit/test_casos_de_uso.py::test_sin_profesionales_libres_lanza_sin_disponibilidad_y_no_notifica PASSED [ 26%]
+tests/unit/test_casos_de_uso.py::test_especialidad_sin_profesionales_lanza_sin_disponibilidad PASSED [ 29%]
+tests/unit/test_casos_de_uso.py::test_reservar_en_el_pasado_depende_del_reloj_inyectado PASSED [ 32%]
+tests/unit/test_casos_de_uso.py::test_reservar_justo_en_el_instante_actual_se_permite PASSED [ 35%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_inexistente_lanza_cita_no_encontrada PASSED [ 38%]
+tests/unit/test_casos_de_uso.py::test_cancelar_marca_la_cita_y_envia_sms PASSED [ 41%]
+tests/unit/test_casos_de_uso.py::test_cancelar_dos_veces_lanza_operacion_no_permitida PASSED [ 44%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_pasada_lanza_operacion_no_permitida PASSED [ 47%]
+tests/unit/test_casos_de_uso.py::test_regla_de_las_24_horas_valores_limite[24h01m] PASSED [ 50%]
+tests/unit/test_casos_de_uso.py::test_regla_de_las_24_horas_valores_limite[24h00m] PASSED [ 52%]
+tests/unit/test_casos_de_uso.py::test_regla_de_las_24_horas_valores_limite[23h59m] PASSED [ 55%]
+tests/unit/test_casos_de_uso.py::test_historial_normaliza_espacios_y_ordena_por_fecha PASSED [ 58%]
+tests/unit/test_modelos.py::test_la_duracion_sale_de_duraciones[cardiologia-45] PASSED [ 61%]
+tests/unit/test_modelos.py::test_la_duracion_sale_de_duraciones[dermatologia-30] PASSED [ 64%]
+tests/unit/test_modelos.py::test_la_duracion_sale_de_duraciones[medicina_general-30] PASSED [ 67%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[especialidad] PASSED [ 70%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[faltan_datos] PASSED [ 73%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[telefono_8_digitos] PASSED [ 76%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[fecha] PASSED      [ 79%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[sabado] PASSED     [ 82%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[minuto] PASSED     [ 85%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[07:45] PASSED      [ 88%]
+tests/unit/test_modelos.py::test_reglas_de_validacion[19:45] PASSED      [ 91%]
+tests/unit/test_modelos.py::test_normalizar_telefono[+34 600 111 222-+34600111222] PASSED [ 94%]
+tests/unit/test_modelos.py::test_normalizar_telefono[600111222-600111222] PASSED [ 97%]
+tests/unit/test_modelos.py::test_solapa_solo_compara_el_inicio PASSED    [100%]
+
+====================== 34 passed, 46 deselected in 0.51s =======================
+
+== CÓDIGO DE SALIDA: 0
