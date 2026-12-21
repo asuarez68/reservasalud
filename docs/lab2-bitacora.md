@@ -46,6 +46,54 @@ navegador o curl → main.py → ServicioCitas → PostgreSQL         (rojo)
 
 ✎ No se puede probar `reservar` sin Docker, porque si apagas la base de datos no se guarda la cita y si se apaga el SMS no envía el aviso y sale error.
 
+### Parte C · Diagnóstico
+
+#### C.1 · Línea base de SonarQube Cloud (rama main, evidencia E4)
+
+| Medida | Valor |
+|---|---|
+| Líneas de código | 431 |
+| Calificación de mantenibilidad | A |
+| Deuda técnica | 36 min |
+| Ratio de deuda técnica | 0,3 % |
+| Vulnerabilidades / Security hotspots | 7 / 0 |
+| Duplicación | 0,0 % |
+
+✎ Qué me dice: Yo diría que solo en parte. SonarQube le da una A, pero esa nota no encaja del todo con lo que he medido: `reservar` tiene una complejidad de 13, el 80 % de los cambios los ha hecho una sola persona y además hay una inyección SQL. Por eso creo que la nota no refleja el miedo que puede tener el equipo a tocar este código.
+
+#### C.2 · Complejidad ciclomática (Ruff, evidencia E5)
+
+```text
+servicio_citas.py:40   crear_tablas  V(G) = 3
+servicio_citas.py:67   reservar      V(G) = 13
+servicio_citas.py:143  cancelar      V(G) = 5
+servicio_citas.py:176  historial     V(G) = 2
+```
+
+✎ V(G) de `cancelar`: 4 `if` → V(G) = 4 + 1 = 5. Sí coincide con Ruff.
+✎ Ruff para `reservar`: 13.
+✎ Umbral para el código nuevo: Elegiría un límite de 5, ya que obliga a escribir funciones muy pequeñas, fáciles de entender, de probar y de cambiar. El inconveniente es que hay que dividir mucho el código, por lo que es un límite más propio de equipos muy estrictos.
+
+#### C.3 · Hotspots y bus factor (evidencia E5)
+
+| Archivo | Cambios (commits) | Suma de V(G) de sus funciones | Cambios × V(G) |
+|---|---|---|---|
+| `src/citas_api/servicio_citas.py` | 10 | 1 + 3 + 13 + 5 + 2 = 24 | 240 |
+| `src/citas_api/main.py` | 3 | 5 funciones × 1 = 5 | 15 |
+
+✎ El hotspot es `servicio_citas.py` (240 frente a 15).
+✎ Bus factor: Marta Ruiz hizo 8 de los 10 cambios de `servicio_citas.py`, el 80 %. Riesgo si se va: que no se sabe qué se puede hacer.
+✎ Siguen Conventional Commits 4 de los 15 commits heredados.
+
+#### C.4 · Ratio de deuda técnica
+
+✎ Ratio = 36 min / (30 min/línea × 431 líneas) = 36 / 12 930 = 0,0028 = 0,28 % ≈ 0,3 %. Sí coincide con SonarQube → calificación A.
+
+#### C.5 · Inyección SQL en el historial
+
+✎ Severidad: alta, ya que causaría muchos problemas en el futuro. Plazo según el plan (alta): 7 días.
+✎ SonarQube Cloud la detectó en C.1: regla pythonsecurity:S3649, «SQL Injection via HTTP request in ServicioCitas.historial()», gravedad Blocker, línea 179 de `servicio_citas.py`.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
