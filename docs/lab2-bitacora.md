@@ -99,3 +99,4 @@ servicio_citas.py:176  historial     V(G) = 2
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
+Prueba de fuego de G3.
