@@ -10,6 +10,7 @@
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261221T160217Z.txt](E5_20261221T160217Z.txt) | `004f53f` |  |
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261221T161943Z.txt](E7a_20261221T161943Z.txt) | `ee053ca` |  |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261221T161945Z.txt](E7b_20261221T161945Z.txt) | `ee053ca` |  |
+| E8 | Revisión de servicio_citas.py hecha con IA (chat), copiada sin retocar | [E8_revision-ia.md](E8_revision-ia.md) | — | Revisión en un chat, no en el PR |
 | E6 | Suite de caracterización completa en verde | [E6_20261221T161946Z.txt](E6_20261221T161946Z.txt) | `ee053ca` |  |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261221T162131Z.txt](E9_20261221T162131Z.txt) | `dbc16eb` |  |
 | E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261221T162204Z.txt](E10a_20261221T162204Z.txt) | `0e7842e` |  |
