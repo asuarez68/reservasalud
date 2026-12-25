@@ -12,6 +12,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-22 | asuarez68 (E011) | Primera versión: alcance, normativa, roles, DoD, pruebas, gates G0–G6, seguridad, línea base, riesgos y revisión (Lab 2) |
+| 0.1 | 2026-12-25 | asuarez68 (E011) | Cierre del Lab 2: G0–G3 implantados, campos de G4–G6 completos y RC-4 precisado (sugerencias de la revisión del PR #20); columna v1.0.0 de §12 |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 <!-- Producto, usuarios, características críticas ISO/IEC 25010 y requisitos de calidad medibles. -->
@@ -27,7 +28,7 @@ La usan directamente otros programas, como la web o la app de la clínica, porqu
 | RC-1 | Seguridad · Confidencialidad | 0 vulnerabilidades altas o críticas abiertas más allá del plazo de §8 | Semgrep y Trivy en G1, SonarQube Cloud en G2 |
 | RC-2 | Mantenibilidad · Modularidad | 0 contratos de arquitectura rotos en `main` | import-linter en G0 y G1 |
 | RC-3 | Mantenibilidad · Capacidad para ser probado | Pondría como límite 10 ms de media por prueba unitaria, con Docker apagado: ahora tardan 3,3 ms, así que hay margen, y una prueba que usara la base de datos o el servidor de SMS (unos 100 ms) se notaría enseguida. | Lo comprobaría con `scripts/medir_suites.sh`, que da la media por prueba (evidencia E10a), y lanzando la suite unitaria con Docker parado (evidencia E10b). |
-| RC-4 | Fiabilidad · Disponibilidad | Como mínimo, 99 de cada 100 reservas tienen que salir bien. La respuesta puede tardar como máximo 2 segundos, en al menos 95 de cada 100 reservas. He elegido la fiabilidad porque, si la reserva falla, el paciente se queda sin cita, y eso es peor que esperar un segundo más. | Se medirá en el Lab 5 con los registros (logs) de `citas-api` en producción, donde cada `POST /citas` tiene que quedar apuntado con su código de respuesta y lo que tardó, para contar cuántas salieron bien y cuántas bajaron de 2 segundos. |
+| RC-4 | Fiabilidad · Disponibilidad | Como mínimo, 99 de cada 100 reservas tienen que salir bien. La respuesta puede tardar como máximo 2 segundos, en al menos 95 de cada 100 reservas. He elegido la fiabilidad porque, si la reserva falla, el paciente se queda sin cita, y eso es peor que esperar un segundo más. | Se medirá en el Lab 5 con los registros (logs) de `citas-api` en producción, donde cada `POST /citas` tiene que quedar apuntado con su código de respuesta y lo que tardó, para contar cuántas salieron bien y cuántas bajaron de 2 segundos. No cuento el 409 como fallo. Si los tres cardiólogos están ocupados a las 10:00, contestar «No hay profesionales libres» es la respuesta correcta. Si lo contara como fallo, un día con la agenda llena bajaría del 99 % aunque la API funcionara perfectamente. Cuento como fallo que el sistema se rompa y no pueda atender la petición, por ejemplo cuando se cae la base de datos y la API contesta 500. Lo mido por mes. Si lo midiera por día, un solo mal día ya incumpliría el 99 %. |
 
 ## 2. Marco normativo  ·  Lab 2
 <!-- RGPD (datos de salud), CRA o NIS2 (y por qué), ENS si aplica, AI Act para la IA de huecos. -->
@@ -77,13 +78,13 @@ Hoy estoy en un 42,5 % unitarias (34) y un 57,5 % de caracterización (46), así
 <!-- Para cada gate: criterio, umbral, acción (hard/soft), responsable y evidencia (diapositivas 3.4.2 y 3.4.3). -->
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| G0 | Antes de cada commit: Ruff, Gitleaks e import-linter (pre-commit) | 0 errores de Ruff, 0 secretos en Gitleaks y 0 reglas de arquitectura rotas en import-linter | Hard: no se crea el commit | Yo, como autor | E12a, E12b | En implantación (Lab 2) |
-| G1 | En cada PR: build y pytest, Semgrep (SAST) y Trivy (SCA) en GitHub Actions | El build termina bien, pasa el 100 % de pytest, 0 hallazgos en Semgrep y 0 CVE altas o críticas con arreglo disponible en Trivy | Hard: el PR se queda en rojo y no se fusiona | Yo, como autor | E13a, E13b, E14a | En implantación (Lab 2) |
-| G2 | SonarQube Cloud, quality gate «Sonar way» del código nuevo | El código nuevo cumple «Sonar way»: cobertura del 80 % o más, duplicación del 3 % o menos, nota A en seguridad, fiabilidad y mantenibilidad, y todos los puntos sensibles de seguridad revisados | Hard: no se fusiona | Yo lo arreglo y Kilian lo vigila al revisar | E13b | En implantación (Lab 2) |
-| G3 | Revisión: CODEOWNERS y ruleset «main protegida» | Al menos 1 aprobación de un Code Owner que no sea el autor | Hard: GitHub rechaza la fusión | Kilian revisa y yo corrijo lo que me pida | E14b, E14c | En implantación (Lab 2) |
-| G4 | Quiero saber de qué commit salió, que está firmado, que su digest es el mismo que se probó y que no tiene vulnerabilidades críticas ni secretos. | — | — | — | — | Planificado |
-| G5 | Pruebo lo que solo se ve con el sistema desplegado: configuración, permisos, integraciones reales, migraciones, carga y rollback. | — | — | — | — | Planificado |
-| G6 | La comparo con la versión estable actual, al mismo tiempo y con tráfico equivalente, mirando errores, latencia y una métrica de negocio. Si sale peor, hago rollback de inmediato y después investigo la causa. | — | — | — | — | Planificado |
+| G0 | Antes de cada commit: Ruff, Gitleaks e import-linter (pre-commit) | 0 errores de Ruff, 0 secretos en Gitleaks y 0 reglas de arquitectura rotas en import-linter | Hard: no se crea el commit | Yo, como autor | E12a, E12b · `.pre-commit-config.yaml` (hooks de Ruff, Gitleaks e import-linter) | Implantado (Lab 2) |
+| G1 | En cada PR: build y pytest, Semgrep (SAST) y Trivy (SCA) en GitHub Actions | El build termina bien, pasa el 100 % de pytest, 0 hallazgos en Semgrep y 0 CVE altas o críticas con arreglo disponible en Trivy | Hard: el PR se queda en rojo y no se fusiona | Yo, como autor | E13a, E13b, E14a · checks «G1 · Build, estilo, arquitectura y pruebas», «G1 · SAST (Semgrep)» y «G1 · SCA (Trivy)» de `.github/workflows/calidad.yml` | Implantado (Lab 2) |
+| G2 | SonarQube Cloud, quality gate «Sonar way» del código nuevo | El código nuevo cumple «Sonar way»: cobertura del 80 % o más, duplicación del 3 % o menos, nota A en seguridad, fiabilidad y mantenibilidad, y todos los puntos sensibles de seguridad revisados | Hard: no se fusiona | Yo lo arreglo y Kilian lo vigila al revisar | E13b · check «G2 · SonarQube Cloud (Sonar way)» | Implantado (Lab 2) |
+| G3 | Revisión: CODEOWNERS y ruleset «main protegida» | Al menos 1 aprobación de un Code Owner que no sea el autor | Hard: GitHub rechaza la fusión | Kilian revisa y yo corrijo lo que me pida | E14b, E14c · `.github/CODEOWNERS` y ruleset «main protegida» (1 aprobación de Code Owner y los 4 checks obligatorios) | Implantado (Lab 2) |
+| G4 | Quiero saber de qué commit salió, que está firmado, que su digest es el mismo que se probó y que no tiene vulnerabilidades críticas ni secretos. | El digest coincide con lo que se probó y la firma es válida | Hard: si no coincide se bloquea, porque no estaría desplegando lo que probé | Yo lo arreglo si falla, y el Tech Lead autoriza la publicación. Publicar una versión afecta a todos, así que no debería aprobarla solo quien la ha escrito | El log del pipeline | Planificado |
+| G5 | Pruebo lo que solo se ve con el sistema desplegado: configuración, permisos, integraciones reales, migraciones, carga y rollback. | Pasan todas las pruebas sobre el sistema desplegado, las migraciones se aplican sin errores y el rollback a la versión anterior funciona | Hard: si algo falla paro el despliegue | Yo lo arreglo y Kilian revisa el resultado | El log del pipeline y el informe de la prueba de carga | Planificado |
+| G6 | La comparo con la versión estable actual, al mismo tiempo y con tráfico equivalente, mirando errores, latencia y una métrica de negocio. Si sale peor, hago rollback de inmediato y después investigo la causa. | Doy marcha atrás si, frente a la versión estable, el porcentaje de errores sube más de 1 punto o la latencia p95 sube más de un 20 % | Hard: rollback de inmediato | Kilian vigila la comparación y yo hago el rollback y corrijo el fallo | Los logs de producción, donde comparo los errores y la latencia de las dos versiones | Planificado |
 
 ## 8. Seguridad y cadena de suministro  ·  Lab 2 y Lab 4
 <!-- SAST, SCA, secretos y plazos de corrección por severidad. -->
@@ -107,16 +108,16 @@ Controles al terminar el Lab 2: Gitleaks (secretos, G0), Semgrep con la regla pr
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
 | Medida | Línea base (0.9, Parte C) | v1.0.0 |
 |---|---|---|
-| Líneas de código (SonarQube Cloud) | 431 | |
-| Calificación de mantenibilidad | A | |
-| Deuda técnica / ratio | 36 min / 0,3 % | |
-| Vulnerabilidades / security hotspots | 7 / 0 | |
-| Duplicación | 0,0 % | |
-| V(G) máxima (Ruff) | 13 (`reservar`) | |
-| Hotspot máximo (cambios × V(G)) | 240 (`servicio_citas.py`) | |
-| Bus factor del hotspot | 80 % (Marta Ruiz) | |
-| Commits con Conventional Commits | 4 de 15 | |
-| Pruebas automatizadas | 0 | |
+| Líneas de código (SonarQube Cloud) | 431 | 389 |
+| Calificación de mantenibilidad | A | A |
+| Deuda técnica / ratio | 36 min / 0,3 % | 0 min / 0,0 % |
+| Vulnerabilidades / security hotspots | 7 / 0 | 0 / 0 |
+| Duplicación | 0,0 % | 0,0 % |
+| V(G) máxima (Ruff) | 13 (`reservar`) | 8 (`validar_solicitud`) |
+| Hotspot máximo (cambios × V(G)) | 240 (`servicio_citas.py`) | 30 (`api/app.py`: 2 cambios × 15) |
+| Bus factor del hotspot | 80 % (Marta Ruiz) | 100 % (asuarez68: código nuevo del Lab 2) |
+| Commits con Conventional Commits | 4 de 15 | 14 de 16 en el Lab 2 (hasta el PR #23) |
+| Pruebas automatizadas | 0 | 81 (46 de caracterización y 35 unitarias); cobertura 99,7 % |
 
 ## 13. Riesgos  ·  Lab 2
 <!-- Riesgos de calidad identificados, probabilidad, impacto y mitigación. -->
