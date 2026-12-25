@@ -1,0 +1,13 @@
+== EVIDENCIA E14b · alumno=E011 · repo=asuarez68/reservasalud · rama=ci/pruebas-fuego · commit=fae97f8 · hora=2026-12-22T17:58:41Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge prueba/g3 --squash
+
+GraphQL: Repository rule violations found
+
+Waiting on code owner review from kneggon.
+
+4 of 4 required status checks are expected.
+
+ (mergePullRequest)
+
+== CÓDIGO DE SALIDA: 1
