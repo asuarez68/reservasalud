@@ -73,6 +73,7 @@ Doy por terminado un PR cuando se cumple todo esto:
 <!-- Pirámide, tipos de prueba, cobertura, mutación, datos y entornos. -->
 Quiero un 70 % unitarias, un 20 % integración y un 10 % extremo a extremo. En lo que tarda una prueba de caracterización (100 ms) se ejecutan unas 30 unitarias (3,3 ms), que además no necesitan Docker y me dicen mejor dónde está el fallo; las de arriba las dejo para comprobar que lo principal, como reservar y cancelar, funciona con todo conectado.
 Hoy estoy en un 42,5 % unitarias (34) y un 57,5 % de caracterización (46), así que es un objetivo al que llegar poco a poco. Las pruebas nuevas serán sobre todo unitarias, y solo quitaré una de caracterización cuando lo que comprueba ya esté cubierto más abajo.
+Actualización tras el PR #23 (v1.0.0): 35 unitarias (43,2 %) y 46 de caracterización (56,8 %), como en el §12.
 
 ## 7. Quality Gates  ·  Lab 2 (G0–G3), Lab 3 (G5), Lab 4 (G4), Lab 5 (G6)
 <!-- Para cada gate: criterio, umbral, acción (hard/soft), responsable y evidencia (diapositivas 3.4.2 y 3.4.3). -->

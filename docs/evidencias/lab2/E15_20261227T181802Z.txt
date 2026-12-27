@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E011 · repo=asuarez68/reservasalud · rama=main · commit=f50322a · hora=2026-12-27T18:18:02Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/asuarez68/reservasalud/releases/assets/953719661","contentType":"application/x-gtar","createdAt":"2026-12-27T18:17:55Z","downloadCount":0,"id":"RA_kwDOWa3WnM442Jtt","label":"","name":"evidencias-lab2-E011.tar.gz","size":12458,"state":"uploaded","updatedAt":"2026-12-27T18:17:55Z","url":"https://github.com/asuarez68/reservasalud/releases/download/v1.0.0/evidencias-lab2-E011.tar.gz"},{"apiUrl":"https://api.github.com/repos/asuarez68/reservasalud/releases/assets/953719664","contentType":"application/octet-stream","createdAt":"2026-12-27T18:17:55Z","downloadCount":0,"id":"RA_kwDOWa3WnM442Jtw","label":"","name":"evidencias-lab2-E011.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-27T18:17:55Z","url":"https://github.com/asuarez68/reservasalud/releases/download/v1.0.0/evidencias-lab2-E011.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/asuarez68/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0
