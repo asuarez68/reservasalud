@@ -5,7 +5,7 @@ from datetime import datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from citas_api.api.app import Dependencias, crear_app
+from citas_api.api.app import Dependencias, crear_app, dependencias_de_produccion
 from tests.unit.dobles import NotificadorEspia, RelojFijo, RepositorioEnMemoria
 
 AHORA = datetime(2026, 11, 23, 9, 0)  # lunes
@@ -76,3 +76,10 @@ def test_cancelar_devuelve_204_y_historial_incluye_estado(cliente):
 def test_especialidades_y_salud(cliente):
     assert len(cliente.get("/especialidades").json()) == 3
     assert cliente.get("/salud").json() == {"estado": "ok"}
+
+
+def test_sin_database_url_no_arranca(monkeypatch):
+    # Sin credenciales por defecto en el código: si falta la variable, falla al arrancar.
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        dependencias_de_produccion()

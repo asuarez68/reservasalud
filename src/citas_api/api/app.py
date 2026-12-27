@@ -61,11 +61,11 @@ def dependencias_de_produccion() -> Dependencias:
     from citas_api.adaptadores.reloj_sistema import RelojSistema
     from citas_api.adaptadores.repositorio_sql import RepositorioCitasSQL
 
-    # Mismos valores por defecto que la versión heredada (puertos del equipo: estándar + 10000).
-    url = os.environ.get(
-        "DATABASE_URL",
-        "postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud",
-    )
+    # Sin valor por defecto: la URL lleva usuario y contraseña, así que llega siempre por el
+    # entorno (compose.yaml en local, la configuración de las pruebas o el gestor de secretos).
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        raise RuntimeError("Falta la variable de entorno DATABASE_URL")
     repo = RepositorioCitasSQL(create_engine(url))
     repo.crear_esquema()
     notificador = NotificadorSMTP(
