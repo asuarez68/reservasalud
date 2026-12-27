@@ -127,3 +127,14 @@ He leído la política de uso de IA de la asignatura.
 - **Qué hace (con mis palabras; línea a línea si es corto):**
   El aviso de seguridad registra de forma privada la inyección SQL encontrada: en qué consiste, su gravedad (alta), la versión afectada (0.9) y la que la corrige (1.0.0). Crearlo permite documentar el fallo sin exponerlo mientras se corrige. Una vez fusionada la corrección en `main` (PR #10), que saldrá en la versión 1.0.0, se cierra sin publicar porque el proyecto no tiene usuarios externos a los que avisar, y se conserva como constancia interna para el equipo.
 - **Evidencia de ejecución:** E6, E7a y E7b
+
+## Entrada 8
+
+- **Herramienta:** Claude (Anthropic), con control del navegador Chrome
+- **Prompt (literal, copiado tal cual):** «controla mi ordenador y sigue», «que hago ahora» y «vale, que hago ahora»
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** src/citas_api/api/app.py (función `dependencias_de_produccion`: `DATABASE_URL` sin valor por defecto) y tests/unit/test_api.py (`test_sin_database_url_no_arranca`). Además, las mediciones de la columna v1.0.0 de docs/quality/PLAN-ACS.md §12 (Ruff, pytest y la API de SonarQube Cloud) y los enlaces de docs/evidencias/lab2/INDICE.md
+- **Dónde lo usé (parte, archivo o pregunta):** Parte J (PR #23 y PR de cierre del plan)
+- **Propósito (para qué lo necesitaba):** corregir la vulnerabilidad Blocker secrets:S6698 que dejaba en rojo el quality gate de main y cerrar el plan v0.1 para la versión 1.0.0
+- **Qué hace (con mis palabras; línea a línea si es corto):**
+  Antes, si faltaba la variable `DATABASE_URL`, mi programa tiraba de una dirección que venía escrita en el código que me dio la IA, con el usuario y la contraseña de PostgreSQL a la vista de cualquiera que entrara en el repo. SonarQube me lo marcó como Blocker, y con razón. Así que la he quitado: ahora, si falta la variable, el programa no arranca y me dice que tengo que definirla. Con la prueba nueva compruebo justo eso: quito `DATABASE_URL`, intento arrancar la app y miro que falle con ese error. Así, si algún día alguien (o yo mismo) vuelve a meter una dirección por defecto, la prueba salta y me entero antes de publicar.
+- **Evidencia de ejecución:** checks del PR #23 (G1 y G2 en verde) y E15
